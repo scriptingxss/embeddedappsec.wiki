@@ -1,109 +1,20 @@
 ##
 #
-[ANNOTATION:
-
-BY &#39;Dominig Ar Foll&#39;
-ON &#39;2017-01-17T16:39:18&#39;
-NOTE: &#39;Showing an embedded stack is of interest, but more important would be to define what type of threat is proposed to be covered by the requirement spec.&#39;
-NOTE: &#39;I see propositions for stack overflow and signature but nothing on firewall or file system protection which should come with a higher priority than stackoverflow for most devices.&#39;
-NOTE: &#39;In Automotive Grade Linux (AGL) we have a similar issue. IF you waqnt to see how we are trying to address it you can get a look at our documentation. Needs for Embedded devices should not be far off.&#39;
-NOTE: &#39;http://docs.automotivelinux.org/docs/architecture/en/dev/reference/security/05-security-concepts.html&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Aaron Guzman&#39;
-ON &#39;2017-01-13T03:15:21&#39;
-NOTE: &#39;We can come up with an intro section.. Would you like to start it off? I think that is a great idea to have an image of an embedded stack. Something like &quot;http://www.slideshare.net/cisoplatform7/embedded-systems-security-building-a-more-secure-device&quot; slide 7? Feel free to suggest or create an example image of an embedded stack.&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Laurynas Riliskis&#39;
-ON &#39;2017-01-13T02:58:14&#39;
-NOTE: &#39;I will add this text. I think it would be good to add introduction section, and add illustration of the space we talking about. For example, here is Embedded stack, here are the security mechanisms, here are the pitfalls. In a sense to give and overview of the verticals.&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Aaron Guzman&#39;
-ON &#39;2017-01-13T02:48:27&#39;
-NOTE: &#39;Added a table of contents.. Can you elaborate on secure embedded OS? (free).. Linking is definitely a good item to add..&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Laurynas Riliskis&#39;
-ON &#39;2017-01-18T04:25:47&#39;
-NOTE: &#39;It is a great start and I am very exited to see this document go out to developers. There is several things missing: Secure Embedded OS, infor mation about linking (don&#39;t link what you don&#39;t need). Could we add table of content and fill to get a better overview?&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Dominig Ar Foll&#39;
-ON &#39;2017-01-18T04:25:47&#39;
-NOTE: &#39;Sorry to come once again on AGL, but it&#39;s an easy example that I know well. We are treating Middleware and Application as not part of the OS and we run them in isolation. I beleive that it&#39;s a solution that make sense at a generic level and running middlewre a an application with different name space, Cgroup and MAC, reduce greatly the need to know everything before the start.&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Laurynas Riliskis&#39;
-ON &#39;2017-01-18T01:39:22&#39;
-NOTE: &#39;Exactly, if we add IoT stack across all tiers of application, define stacks on each tier, and co-relate different mechanisms to a stack and tier, that would make sense?&#39;]
 Embedded AppSec Best Practices (v1 Draft)
 
 ( [Wiki Page](https://www.owasp.org/index.php/OWASP_Embedded_Application_Security))
 
 
 
-**Executive Summary**
+# **Executive Summary**
 
-Every year the prevalent use of embedded software within enterprise and consumer devices continues to rise exponentially. With widespread publicity of the Internet of Things, more and more devices are becoming network connected evidencing how essential it is to create secure coding guidelines for embedded software. Embedded Application Security is often not a high priority for embedded developers when they are producing devices such as Routers, Managed Switches, Medical Devices, Industrial Control Systems (ICS), VoIP phones, IoT devices, and ATM Kiosks due to other challenges outside of development. Other challenges developers face may include, but are not limited to, the Original Design Manufacturer (ODM) supply chain, limited memory, a small stack, and the challenge of pushing firmware updates securely to an endpoint. The goal of this project is to create a list of best practices, provide practical guidance to embedded developers, and to draw on the resources that OWASP already has to bring application security expertise to the embedded world. It is important to note, each of the items and guidance points listed below are longstanding within software security. This document purely tailors issues that OWASP has previously provided guidance upon (e.g. [OWASP Top 10](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project), [Mobile Top 10](https://www.owasp.org/index.php/Projects/OWASP_Mobile_Security_Project_-_Top_Ten_Mobile_Risks), etc..) to the embedded community.
-_#
-[ANNOTATION:
+Every year the prevalent use of embedded software within enterprise and consumer devices continues to rise exponentially. With widespread publicity of the Internet of Things, more and more devices are becoming network connected evidencing how essential it is to create secure coding guidelines for embedded software. Embedded Application Security is often not a high priority for embedded developers when they are producing devices such as Routers, Managed Switches, Medical Devices, Industrial Control Systems (ICS), VoIP phones, IoT devices, and ATM Kiosks due to other challenges outside of development. Other challenges developers face may include, but are not limited to, the Original Design Manufacturer (ODM) supply chain, limited memory, a small stack, and the challenge of pushing firmware updates securely to an endpoint. The goal of this project is to create a list of best practices, provide practical guidance to embedded developers, and to draw on the resources that OWASP already has to bring application security expertise to the embedded world. It is important to note, each of the items and guidance points listed below are longstanding within software security. This document purely tailors issues that OWASP has previously provided guidance upon (e.g. [OWASP Top 10](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project), [Mobile Top 10](https://www.owasp.org/index.php/Projects/OWASP_Mobile_Security_Project_-_Top_Ten_Mobile_Risks), etc..) to the embedded community.#
 
-BY &#39;Aaron Guzman&#39;
-ON &#39;2017-01-27T23:51:59&#39;
-NOTE: &#39;You are correct however, there is proof that each of the items listed (Routers, Managed Switches, Medical Devices, Industrial Control Systems (ICS), VoIP phones, IoT devices, and ATM Kiosks) have been found to be running linux embedded operating systems. Nevertheless I believe its a great area to start since embedded linux is free and not a paid solution such as some RTOS environments. I think the disclaimer we have given is sufficient enough for people to understand that the principles remain the same throughout all embedded software (or software in general) but the examples are specific towards embedded linux.&#39;]_
-_#
-[ANNOTATION:
+_
 
-BY &#39;Carl Shaw&#39;
-ON &#39;2017-01-27T23:51:59&#39;
-NOTE: &#39;This is a bit of a sweeping statement (and definitely not correct unless an &quot;embedded system&quot; is better defined!).  Linux is increasingly being used in high-end connected embedded systems, but many embedded systems run on CPUs that don&#39;t even run an OS, never mind even a simple RTOS!  The memory/CPU/power requirements of Linux often mean that it can&#39;t be used due to cost, battery power consumption, etc.X&#39;
-NOTE: &#39;&#39;
-NOTE: &#39;Maybe we need to define what we mean as an embedded system for this document or else simply say that we&#39;re using POSIX examples but the principles are the same regardless of the platform or device.&#39;] __Given the prevalence of Linux kernels utilized within embedded devices__ , all code examples are geared towards a POSIX environment but the principles are designed to be platform agnostic._
+## Executive Summary
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#
-[ANNOTATION:
-
-BY &#39;Aaron Guzman&#39;
-ON &#39;2017-01-21T00:55:13&#39;
-NOTE: &#39;&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;John Markh&#39;
-ON &#39;2017-01-21T00:55:13&#39;
-NOTE: &#39;&#39;]
-Executive Summary
-
-1. Buffer and Stack Overflow Protection
+## ### 1. Buffer and Stack Overflow Protection
 
 Additional References
 
