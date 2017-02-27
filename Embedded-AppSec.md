@@ -14,7 +14,7 @@ _
 
 ## Executive Summary
 
-## ### 1. Buffer and Stack Overflow Protection
+### 1. Buffer and Stack Overflow Protection
 
 Additional References
 
@@ -67,43 +67,31 @@ Contributors
 **1.**  **Buffer and Stack Overflow Protection**
 
 #
-[ANNOTATION:
-
-BY &#39;Aaron Guzman&#39;
-ON &#39;2017-01-27T23:54:32&#39;
-NOTE: &#39;Maybe refrain would be a better word rather than prevent? Feel free to add build rule suggestions in the consideration section below.&#39;]
-
-#
-[ANNOTATION:
-
-BY &#39;Anonymous&#39;
-ON &#39;2017-01-27T23:54:32&#39;
-NOTE: &#39;nothing in this section actually \_prevents\_ the use of these unsafe functions. As one possible example, consider adding the following to the build rules to cause a build failure in the event that such bad code is added: &quot;-Dstrcat=strcat\_use\_strncat\_instead&quot;&#39;]
 Prevent the use of known dangerous functions and APIs in efforts to protect against memory-corruption vulnerabilities within firmware. (e.g. Use of [unsafe C functions](https://www.securecoding.cert.org/confluence/display/c/VOID+MSC34-C.+Do+not+use+deprecated+and+obsolete+functions) - [strcat, strcpy, sprintf, scanf](http://cwe.mitre.org/data/definitions/676.html#Demonstrative%20Examples)) Memory-corruption vulnerabilities such as buffer overflows can consist of overflowing the stack ( [Stack overflow](https://en.wikipedia.org/wiki/Stack_buffer_overflow)) or overflowing the heap ( [Heap overflow](https://en.wikipedia.org/wiki/Heap_overflow)).  For simplicity purposes, this document does not distinguish between these two types. In the event a buffer overflow has been detected and exploited by an attacker, the instruction pointer  register is overwritten to execute the arbitrary malicious code provided by the attacker.
 
 
 
 **Finding Vulnerable C functions in source code. Example: Utilize the &quot;find&quot; command below within a &quot;C&quot; repository to find vulnerable C functions such as &quot;strncpy&quot; and &quot;strlen&quot; in source code.  **
 
-find . -type f -name &#39;\*.c&#39; -print0|xargs -0 grep -e &#39;strncpy.\*strlen&#39;|wc -l
+`find . -type f -name &#39;\*.c&#39; -print0|xargs -0 grep -e &#39;strncpy.\*strlen&#39;|wc -l`
 
 Usage of deprecated functions, [**Noncompliant Code Example**](https://www.securecoding.cert.org/confluence/display/c/VOID+STR35-C.+Do+not+copy+data+from+an+unbounded+source+to+a+fixed-length+array):This noncompliant code example assumes that gets() will not read more than BUFSIZ - 1 characters from stdin. This is an invalid assumption, and the resulting operation can cause a buffer overflow. Note further that BUFSIZ is a macro integer constant, defined in stdio.h, representing a suggested argument to setvbuf() and not the maximum size of such an input buffer.
 
 The gets() function reads characters from the stdin into a destination array until end-of-file is encountered or a newline character is read. Any newline character is discarded, and a null character is written immediately after the last character read into the array.
 
-#include &lt;stdio.h&gt;
+`#include &lt;stdio.h&gt;`
 
-void func(void) {
+`void func(void) {`
 
-  char buf[BUFSIZ];
+  `char buf[BUFSIZ];`
 
-  if (gets(buf) == NULL) {
+  `if (gets(buf) == NULL) {`
 
-    /\* Handle error \*/
+    `/\* Handle error \*/`
 
-  }
+  `}`
 
-}
+`}`
 
 **Compliant Example** : The fgets() function reads, at most, one less than a specified number of characters from a stream into an array. This solution is compliant because the number of bytes copied from stdin to buf cannot exceed the allocated memory:
 
